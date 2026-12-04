@@ -109,6 +109,12 @@ public class FrmRequestEdit extends javax.swing.JDialog {
 
         jLabel3.setText("If others:");
 
+        tfOtherRequest.setText("[Only when Other is chosen.]");
+        tfOtherRequest.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                tfOtherRequestFocusGained(evt);
+            }
+        });
         tfOtherRequest.addActionListener(this::tfOtherRequestActionPerformed);
 
         btnUpdateRequest.setText("Update");
@@ -196,6 +202,7 @@ public class FrmRequestEdit extends javax.swing.JDialog {
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void tfRequestIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfRequestIdActionPerformed
@@ -262,6 +269,13 @@ public class FrmRequestEdit extends javax.swing.JDialog {
         // TODO add your handling code here:
         this.dispose();
     }//GEN-LAST:event_btnCloseRequestActionPerformed
+
+    private void tfOtherRequestFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_tfOtherRequestFocusGained
+        // TODO add your handling code here:
+        if (tfOtherRequest.getText().equals("[Only when Other is chosen.]")){
+             tfOtherRequest.setText("");
+         }
+    }//GEN-LAST:event_tfOtherRequestFocusGained
 
     /**
      * @param args the command line arguments

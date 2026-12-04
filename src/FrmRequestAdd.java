@@ -181,6 +181,7 @@ public class FrmRequestAdd extends javax.swing.JDialog {
         );
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void cbDocumentRequestActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cbDocumentRequestActionPerformed

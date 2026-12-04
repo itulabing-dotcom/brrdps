@@ -26,7 +26,7 @@ public class FrmMain extends javax.swing.JFrame {
 
     loadResidents("*");
     loadRequests("*");
-    loadRelease();
+    loadRelease("*");
     loadDashboard();
 }
 
@@ -94,22 +94,39 @@ public class FrmMain extends javax.swing.JFrame {
     }
 }
     
-    void loadRelease(){
+    void loadRelease(String keyword){
     DefaultTableModel model = (DefaultTableModel) tblRelease.getModel();
     model.setRowCount(0);
 
-    for(Requests request : this.requestsDAOImpl.getAllRequests()){
-        if(request.getStatus().equals("Ready for Release") ||
-                request.getStatus().equals("Released")){
+    if(keyword.equals("*")){
+        for(Requests request : this.requestsDAOImpl.getAllRequests()){
+            if(request.getStatus().equals("Ready for Release") ||
+                    request.getStatus().equals("Released")){
 
-            model.addRow(new Object[]{
-                request.getRequestId(),
-                request.getFirstName(),
-                request.getLastName(),
-                request.getDocumentRequest(),
-                request.getStatus(),
-                request.getContactNum()
-            });
+                model.addRow(new Object[]{
+                    request.getRequestId(),
+                    request.getFirstName(),
+                    request.getLastName(),
+                    request.getDocumentRequest(),
+                    request.getStatus(),
+                    request.getContactNum()
+                });
+            }
+        }
+    } else {
+        for(Requests request : this.requestsDAOImpl.searchRequests(keyword)){
+            if(request.getStatus().equals("Ready for Release") ||
+                    request.getStatus().equals("Released")){
+
+                model.addRow(new Object[]{
+                    request.getRequestId(),
+                    request.getFirstName(),
+                    request.getLastName(),
+                    request.getDocumentRequest(),
+                    request.getStatus(),
+                    request.getContactNum()
+                });
+            }
         }
     }
 }
@@ -524,6 +541,8 @@ void loadDashboard(){
 
         jLabel3.setText("Search Release: ");
 
+        tfSearchRelease.addCaretListener(this::tfSearchReleaseCaretUpdate);
+
         tblRelease.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -728,7 +747,7 @@ void loadDashboard(){
 
     if(this.requestsDAOImpl.addRequest(newRequest) == true){
         loadRequests("*");
-        loadRelease();
+        loadRelease("*");
         loadDashboard();
 
         JOptionPane.showMessageDialog(this, "Request successfully saved!");
@@ -821,7 +840,7 @@ void loadDashboard(){
 
     if(requestsDAOImpl.updateRequestStatus(this.requestId, frmUpdateStatus.getStatus()) == true){
         loadRequests("*");
-        loadRelease();
+        loadRelease("*");
         loadDashboard();
 
         JOptionPane.showMessageDialog(this, "Request status successfully updated!");
@@ -837,6 +856,12 @@ void loadDashboard(){
     private void jTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField2ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jTextField2ActionPerformed
+
+    private void tfSearchReleaseCaretUpdate(javax.swing.event.CaretEvent evt) {//GEN-FIRST:event_tfSearchReleaseCaretUpdate
+        // TODO add your handling code here:
+        String keyword = tfSearchRequest.getText();
+        loadRelease(keyword);
+    }//GEN-LAST:event_tfSearchReleaseCaretUpdate
 
     /**
      * @param args the command line arguments
